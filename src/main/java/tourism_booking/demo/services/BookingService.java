@@ -33,7 +33,7 @@ public Booking createBooking(BookingRequest request) {
     booking.setBookingDate(LocalDate.now());
     booking.setTravelDate(request.getTravelDate());
     booking.setNumberOfPeople(request.getNumberOfPeople());
-    booking.setTotalPrice(destination.getPrice() * request.getNumberOfPeople());
+    booking.setTotalPrice(destination.getPrice() * request.getNumberOfPeople() * destination.getDuration());
     booking.setStatus("confirmed");
 
     return bookingRepository.save(booking);
